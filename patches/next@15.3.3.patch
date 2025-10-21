@@ -1,0 +1,16 @@
+diff --git a/node_modules/next/dist/client/index.js b/node_modules/next/dist/client/index.js
+index 455f5f4..ba03e3f 100644
+--- a/node_modules/next/dist/client/index.js
++++ b/node_modules/next/dist/client/index.js
+@@ -481,7 +481,10 @@
+         // TODO-APP: show React's hydration error overlay
+         if (process.env.NODE_ENV !== "production") {
+             // If the error is a hydration error, we'll show a different error overlay.
+-            if (hydrationErr) {
++            // The fdprocessedid attribute is added by LastPass and causes a hydration error.
++            // We ignore this specific error.
++            const isLastPassError = hydrationErr && hydrationErr.message.includes('fdprocessedid');
++            if (hydrationErr && !isLastPassError) {
+                 var _message$match;
+                 const message = hydrationErr.message;
+                 const isKnownHydrationError = ((_message$match = message.match(/Text content does not match server-rendered HTML|Hydration failed because the initial UI does not match what was rendered on the server|There was an error while hydrating|Minified React error #418|Minified React error #425/)) == null ? void 0 : _message$match.length) > 0;

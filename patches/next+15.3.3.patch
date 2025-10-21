@@ -1,0 +1,12 @@
+diff --git a/node_modules/next/dist/client/components/react-dev-overlay/internal/ReactDevOverlay.js b/node_modules/next/dist/client/components/react-dev-overlay/internal/ReactDevOverlay.js
+index 9a6348a..0b33c1f 100644
+--- a/node_modules/next/dist/client/components/react-dev-overlay/internal/ReactDevOverlay.js
++++ b/node_modules/next/dist/client/components/react-dev-overlay/internal/ReactDevOverlay.js
+@@ -1164,6 +1164,7 @@
+         "onselect",
+         "onselectstart",
+         "onselectionchange",
++        "fdprocessedid",
+         "onbeforeinput",
+         "oninput"
+     ];
