@@ -122,7 +122,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
              {/* Can be used for search or breadcrumbs */}
           </div>
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+            <DropdownMenuTrigger asChild suppressHydrationWarning>
               <Button variant="secondary" size="icon" className="rounded-full">
                 <Avatar className="h-8 w-8">
                   <AvatarImage src={user.avatarUrl} alt={`@${user.name}`} />
