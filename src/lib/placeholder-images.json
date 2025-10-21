@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "algebra-course",
+      "description": "An abstract image representing mathematics and algebra.",
+      "imageUrl": "https://images.unsplash.com/photo-1758685734303-e85757067f28?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhbGdlYnJhJTIwZXF1YXRpb25zfGVufDB8fHx8MTc2MTAwNzg3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "algebra equations"
+    },
+    {
+      "id": "space-course",
+      "description": "An image of a galaxy or nebula representing space exploration.",
+      "imageUrl": "https://images.unsplash.com/photo-1599625803125-6efff06c9c37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnYWxheHklMjBuZWJ1bGF8ZW58MHx8fHwxNzYxMDc4ODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "galaxy nebula"
+    },
+    {
+      "id": "python-course",
+      "description": "An image with code snippets representing Python programming.",
+      "imageUrl": "https://images.unsplash.com/photo-1523800503107-5bc3ba2a6f81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxweXRob24lMjBjb2RlfGVufDB8fHx8MTc2MTAyNjkzMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "python code"
+    },
+    {
+      "id": "biology-course",
+      "description": "An image of a DNA helix or a microscope representing biology.",
+      "imageUrl": "https://images.unsplash.com/photo-1738944910347-6c8319e00749?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkbmElMjBoZWxpeHxlbnwwfHx8fDE3NjEwMzA3MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dna helix"
+    }
+  ]
 }
