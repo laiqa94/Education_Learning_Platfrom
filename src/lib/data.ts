@@ -78,7 +78,18 @@ export const courses: Course[] = [
     imageUrl: getImageUrl('python-course'),
     imageHint: getImageHint('python-course'),
     progress: 80,
-    lessons: [],
+    lessons: [
+      {
+        id: 'l1',
+        title: 'Hello, Python!',
+        duration: 10,
+        content: 'Python is a high-level, interpreted programming language known for its simple syntax. Your first program in Python will likely be printing "Hello, World!" to the console. This is done with the print() function.',
+        quiz: [
+          { id: 'q1', question: 'What function is used to display text in Python?', options: ['display()', 'print()', 'show()', 'output()'], correctAnswer: 'print()' },
+          { id: 'q2', question: 'Is Python a compiled or interpreted language?', options: ['Compiled', 'Interpreted'], correctAnswer: 'Interpreted' },
+        ],
+      },
+    ],
   },
   {
     id: 'biology-basics',
@@ -88,7 +99,18 @@ export const courses: Course[] = [
     imageUrl: getImageUrl('biology-course'),
     imageHint: getImageHint('biology-course'),
     progress: 0,
-    lessons: [],
+    lessons: [
+       {
+        id: 'l1',
+        title: 'The Cell',
+        duration: 20,
+        content: 'The cell is the basic structural and functional unit of all known living organisms. It is the smallest unit of life that can replicate independently. Cells are often called the "building blocks of life".',
+        quiz: [
+          { id: 'q1', question: 'What is the basic unit of life?', options: ['The Atom', 'The Molecule', 'The Cell', 'The Organ'], correctAnswer: 'The Cell' },
+          { id: 'q2', question: 'What is the powerhouse of the cell?', options: ['Nucleus', 'Ribosome', 'Mitochondrion', 'Cytoplasm'], correctAnswer: 'Mitochondrion' },
+        ],
+      },
+    ],
   },
 ];
 
