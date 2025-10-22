@@ -135,7 +135,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
-                <Link href="#" className="flex items-center w-full">
+                <Link href="/profile" className="flex items-center w-full">
                   <User className="mr-2 h-4 w-4" />
                   Profile
                 </Link>
