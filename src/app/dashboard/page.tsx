@@ -1,11 +1,20 @@
+
+'use client';
+
+import dynamic from 'next/dynamic';
 import { Activity, BookCheck, Target } from 'lucide-react';
 
-import type { Stat, ProgressData } from '@/lib/types';
+import type { Stat } from '@/lib/types';
 import { progressData, courses } from '@/lib/data';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { StatCard } from '@/components/dashboard/StatCard';
-import { ProgressChart } from '@/components/dashboard/ProgressChart';
 import { CourseCard } from '@/components/lessons/CourseCard';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const ProgressChart = dynamic(() => import('@/components/dashboard/ProgressChart').then(mod => mod.ProgressChart), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[300px] w-full" />,
+});
 
 export default function DashboardPage() {
   const stats: Stat[] = [
