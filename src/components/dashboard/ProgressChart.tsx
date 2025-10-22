@@ -4,8 +4,16 @@ import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recha
 
 import type { ProgressData } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
 export function ProgressChart({ data }: { data: ProgressData[] }) {
+  const chartConfig = {
+    score: {
+      label: 'Score',
+      color: 'hsl(var(--primary))',
+    },
+  };
+
   return (
     <Card>
         <CardHeader>
@@ -13,33 +21,29 @@ export function ProgressChart({ data }: { data: ProgressData[] }) {
             <CardDescription>Monthly average scores</CardDescription>
         </CardHeader>
         <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data}>
-                <XAxis
-                dataKey="month"
-                stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                />
-                <YAxis
-                stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                tickFormatter={(value) => `${value}%`}
-                />
-                <Tooltip
-                    contentStyle={{
-                        backgroundColor: 'hsl(var(--card))',
-                        borderColor: 'hsl(var(--border))',
-                        borderRadius: 'var(--radius)',
-                    }}
-                    labelStyle={{ color: 'hsl(var(--foreground))' }}
-                />
-                <Bar dataKey="score" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-            </BarChart>
-            </ResponsiveContainer>
+            <ChartContainer config={chartConfig} className="w-full h-[300px]">
+                <BarChart accessibilityLayer data={data}>
+                    <XAxis
+                    dataKey="month"
+                    stroke="hsl(var(--muted-foreground))"
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                    />
+                    <YAxis
+                    stroke="hsl(var(--muted-foreground))"
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                    tickFormatter={(value) => `${value}%`}
+                    />
+                    <ChartTooltip
+                        cursor={false}
+                        content={<ChartTooltipContent indicator="dot" />}
+                    />
+                    <Bar dataKey="score" fill="var(--color-score)" radius={4} />
+                </BarChart>
+            </ChartContainer>
       </CardContent>
     </Card>
   );
