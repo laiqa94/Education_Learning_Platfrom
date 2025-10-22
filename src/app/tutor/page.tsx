@@ -46,15 +46,13 @@ export default function TutorPage() {
     setInput('');
 
     startTransition(async () => {
-      // Extract previous explanations for context
-      const previousExplanations = newMessages
-        .filter(msg => msg.role === 'assistant')
-        .map(msg => msg.content);
+      // Pass the whole conversation history for context.
+      const conversationHistory = newMessages.map(msg => `${msg.role}: ${msg.content}`);
         
       const res = await getTutoringExplanation({
-        topic: input,
+        topic: 'General Conversation', // The topic is now less important than the history
         studentLevel: 'intermediate',
-        previousExplanations,
+        previousExplanations: conversationHistory,
         specificQuestion: input,
       });
 

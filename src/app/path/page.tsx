@@ -19,6 +19,17 @@ export default function PathPage() {
   const [learningPath, setLearningPath] = useState('');
   const [isPending, startTransition] = useTransition();
 
+  // A more detailed and realistic assessment of the student's progress.
+  const assessmentResults = `
+    - Completed 60% of 'Algebra 101'.
+    - Completed 25% of 'The History of Space Exploration'.
+    - Completed 80% of 'Introduction to Python'.
+    - Has not started 'Biology Basics'.
+    - Average quiz score is 88%.
+    - Shows strength in programming concepts and algebraic manipulation.
+    - Needs improvement in historical dates and biological concepts.
+  `;
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLearningPath('');
@@ -27,7 +38,7 @@ export default function PathPage() {
       const res = await getLearningPath({
         interests,
         learningGoals: goals,
-        assessmentResults: 'Beginner in most areas, with some familiarity with basic algebra.',
+        assessmentResults: assessmentResults, // Pass the detailed assessment results
       });
 
       if (res.success && res.data) {
