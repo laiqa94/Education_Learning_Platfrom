@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Lightbulb, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import { Lightbulb, CheckCircle2, XCircle, Loader2, RotateCw, Trophy } from 'lucide-react';
 
 type FeedbackState = {
   isCorrect: boolean;
@@ -23,6 +23,8 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<Record<string, FeedbackState>>({});
   const [isPending, startTransition] = useTransition();
+  const [quizFinished, setQuizFinished] = useState(false);
+  const [score, setScore] = useState(0);
 
   const currentQuestion = lesson.quiz[currentQuestionIndex];
   const selectedOption = selectedAnswers[currentQuestion.id];
@@ -66,15 +68,46 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   };
 
   const handleNextQuestion = () => {
+    if (currentFeedback?.isCorrect) {
+      setScore(prev => prev + 1);
+    }
+
     if (currentQuestionIndex < lesson.quiz.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
       // Quiz finished logic
-      alert('You have completed the quiz!');
+      setQuizFinished(true);
     }
   };
 
+  const handleRestartQuiz = () => {
+    setCurrentQuestionIndex(0);
+    setSelectedAnswers({});
+    setFeedback({});
+    setQuizFinished(false);
+    setScore(0);
+  };
+
   const isLastQuestion = currentQuestionIndex === lesson.quiz.length - 1;
+
+  if (quizFinished) {
+    const finalScore = currentFeedback?.isCorrect ? score + 1 : score;
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl">Quiz Complete!</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6 text-center">
+            <Trophy className="h-16 w-16 mx-auto text-accent"/>
+            <p className="text-lg">You scored {finalScore} out of {lesson.quiz.length}!</p>
+            <Button onClick={handleRestartQuiz}>
+                <RotateCw className="mr-2 h-4 w-4" />
+                Restart Quiz
+            </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card>
