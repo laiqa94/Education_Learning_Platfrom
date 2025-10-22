@@ -13,7 +13,7 @@ import {z} from 'genkit';
 
 const ProvideRealTimeFeedbackInputSchema = z.object({
   lessonContent: z.string().describe('The content of the current lesson.'),
-  studentAnswer: z.string().describe('The student\u2019s answer to a question or task.'),
+  studentAnswer: z.string().describe('The student’s answer to a question or task.'),
   studentContext: z.string().optional().describe('Any relevant context about the student, their learning style, or past performance.'),
 });
 
@@ -21,8 +21,8 @@ export type ProvideRealTimeFeedbackInput = z.infer<typeof ProvideRealTimeFeedbac
 
 const ProvideRealTimeFeedbackOutputSchema = z.object({
   feedback: z.string().describe('The real-time feedback and suggestions for the student.'),
-  correctedAnswer: z.string().optional().describe('A corrected version of the student\u2019s answer, if applicable.'),
-  explanation: z.string().optional().describe('An explanation of why the student\u2019s answer was incorrect and how to improve.'),
+  correctedAnswer: z.string().optional().describe('A corrected version of the student’s answer, if applicable.'),
+  explanation: z.string().optional().describe('An explanation of why the student’s answer was incorrect and how to improve.'),
 });
 
 export type ProvideRealTimeFeedbackOutput = z.infer<typeof ProvideRealTimeFeedbackOutputSchema>;
@@ -35,19 +35,25 @@ const prompt = ai.definePrompt({
   name: 'provideRealTimeFeedbackPrompt',
   input: {schema: ProvideRealTimeFeedbackInputSchema},
   output: {schema: ProvideRealTimeFeedbackOutputSchema},
-  prompt: `You are an AI tutor providing real-time feedback to a student during a lesson.
+  prompt: `You are an AI tutor providing real-time feedback to a student during a lesson. Your tone should be friendly and encouraging.
 
+  Here is the relevant context for the question:
   Lesson Content: {{{lessonContent}}}
-  Student Answer: {{{studentAnswer}}}
-  Student Context: {{{studentContext}}}
+  
+  The student was asked a question and gave the following answer:
+  Student's Answer: {{{studentAnswer}}}
+  
+  Here is more context on the question and the correct answer:
+  Context: {{{studentContext}}}
 
-  Provide feedback to the student, including suggestions for improvement. If the answer is incorrect, provide a corrected answer and an explanation.
-  Ensure that the feedback is encouraging and helpful.
+  Your task is to evaluate the student's answer.
+  - If the student's answer is correct, congratulate them and provide a brief, positive reinforcement.
+  - If the student's answer is incorrect, gently tell them it's not quite right. Then, provide the correct answer and a clear, simple explanation of why it's correct, referencing the lesson content if helpful.
 
-  Output:
-  - feedback
-  - correctedAnswer (optional)
-  - explanation (optional)`,
+  Provide your response in the following fields:
+  - feedback: A friendly and direct message to the student.
+  - correctedAnswer: If the student was wrong, provide the correct answer.
+  - explanation: If the student was wrong, provide an explanation.`,
 });
 
 const provideRealTimeFeedbackFlow = ai.defineFlow(
