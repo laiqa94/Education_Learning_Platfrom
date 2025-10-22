@@ -68,6 +68,16 @@ export const courses: Course[] = [
           { id: 'q2', question: 'What was the name of the first artificial satellite, launched by the Soviet Union?', options: ['Explorer 1', 'Vostok 1', 'Sputnik 1', 'Apollo 11'], correctAnswer: 'Sputnik 1' },
         ],
       },
+      {
+        id: 'l2',
+        title: 'First Man on the Moon',
+        duration: 25,
+        content: 'On July 20, 1969, American astronauts Neil Armstrong and Buzz Aldrin became the first humans to land on the Moon. The Apollo 11 mission was a major victory for the United States in the Space Race.',
+        quiz: [
+          { id: 'q1', question: 'Who was the first person to walk on the Moon?', options: ['Buzz Aldrin', 'Yuri Gagarin', 'Michael Collins', 'Neil Armstrong'], correctAnswer: 'Neil Armstrong' },
+          { id: 'q2', question: 'What was the name of the mission that first landed humans on the Moon?', options: ['Apollo 10', 'Apollo 11', 'Apollo 13', 'Gemini 7'], correctAnswer: 'Apollo 11' },
+        ],
+      }
     ],
   },
   {
@@ -89,6 +99,16 @@ export const courses: Course[] = [
           { id: 'q2', question: 'Is Python a compiled or interpreted language?', options: ['Compiled', 'Interpreted'], correctAnswer: 'Interpreted' },
         ],
       },
+       {
+        id: 'l2',
+        title: 'Variables and Data Types',
+        duration: 20,
+        content: 'In Python, variables are created when you assign a value to it. Python has various data types including integers, floats (decimal numbers), strings (text), and booleans (True/False).',
+        quiz: [
+          { id: 'q1', question: 'Which of the following is a valid variable name in Python?', options: ['2my_var', 'my-var', 'my_var', 'My Var'], correctAnswer: 'my_var' },
+          { id: 'q2', question: 'What is the data type of the value True?', options: ['String', 'Integer', 'Float', 'Boolean'], correctAnswer: 'Boolean' },
+        ],
+      }
     ],
   },
   {
@@ -110,6 +130,16 @@ export const courses: Course[] = [
           { id: 'q2', question: 'What is the powerhouse of the cell?', options: ['Nucleus', 'Ribosome', 'Mitochondrion', 'Cytoplasm'], correctAnswer: 'Mitochondrion' },
         ],
       },
+      {
+        id: 'l2',
+        title: 'Photosynthesis',
+        duration: 25,
+        content: 'Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy into chemical energy, through a process that converts carbon dioxide and water into glucose (sugar) and oxygen.',
+        quiz: [
+            { id: 'q1', question: 'What are the main inputs for photosynthesis?', options: ['Oxygen and Sugar', 'Water and Carbon Dioxide', 'Sunlight and Oxygen', 'Water and Sugar'], correctAnswer: 'Water and Carbon Dioxide' },
+            { id: 'q2', question: 'What gas is released as a byproduct of photosynthesis?', options: ['Carbon Dioxide', 'Nitrogen', 'Oxygen', 'Hydrogen'], correctAnswer: 'Oxygen' },
+        ]
+      }
     ],
   },
 ];
