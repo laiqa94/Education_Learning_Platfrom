@@ -41,13 +41,21 @@ export default function TutorPage() {
     if (!input.trim()) return;
 
     const userMessage: Message = { role: 'user', content: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
 
     startTransition(async () => {
+      // Extract previous explanations for context
+      const previousExplanations = newMessages
+        .filter(msg => msg.role === 'assistant')
+        .map(msg => msg.content);
+        
       const res = await getTutoringExplanation({
         topic: input,
         studentLevel: 'intermediate',
+        previousExplanations,
+        specificQuestion: input,
       });
 
       if (res.success && res.data) {
